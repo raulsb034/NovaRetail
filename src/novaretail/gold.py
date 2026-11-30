@@ -105,10 +105,13 @@ def preparar_prediccion_retrasos():
         raise ValueError('ERROR CRITICO: event log tiene timestamps nulos')
 
     def primer_evento(actividad, columnas, nombres):
-        return (log.loc[log['activity'].eq(actividad), ['order_id', *columnas]]
-                .sort_values(['event_ts', 'ingested_at'])
-                .drop_duplicates('order_id', keep='first')
-                .rename(columns=nombres))
+    return (
+        log.loc[log['activity'].eq(actividad)]
+        .sort_values(['event_ts', 'ingested_at'])
+        .drop_duplicates('order_id', keep='first')
+        [['order_id', *columnas]]
+        .rename(columns=nombres)
+    )
 
     creaciones = primer_evento(
         'created', ['event_ts', 'ingested_at', 'warehouse', 'carrier', 'channel'],
