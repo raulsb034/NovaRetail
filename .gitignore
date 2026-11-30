@@ -1,0 +1,29 @@
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datos generados automáticamente
+data/bronze/
+data/silver/
+data/gold/
+data/quarantine/
+
+# Credenciales y archivos privados
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Archivos temporales de Colab
+.ipynb_checkpoints/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
