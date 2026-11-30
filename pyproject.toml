@@ -1,0 +1,29 @@
+
+[project]
+name = "novaretail"
+version = "0.1.0"
+description = "Pipeline de datos para NovaRetail - Unit 17"
+requires-python = ">=3.11,<3.13"
+
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "pyarrow>=17,<24",
+    "duckdb>=1.1,<2",
+    "requests>=2.32,<3",
+    "pdfminer.six>=20240706",
+    "beautifulsoup4>=4.12,<5",
+    "scikit-learn>=1.5,<2",
+    "matplotlib>=3.9,<4",
+    "pydantic>=2.9,<3",
+    "pandera>=0.21,<1"
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ipykernel>=6,<8"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
