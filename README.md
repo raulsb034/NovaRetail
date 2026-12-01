@@ -112,3 +112,10 @@ El proyecto utiliza semillas fijas para generar datos sintéticos.
 Las dependencias están definidas en `pyproject.toml` y sus versiones se registran en `uv.lock`.
 
 El pipeline puede ejecutarse desde cero sin depender de las variables de una sesión anterior de Google Colab.
+
+### Ejecución de pruebas automáticas
+
+Después de ejecutar el pipeline, comprobar sus resultados con:
+
+```bash
+uv run --python 3.12 pytest -q
